@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Offscribe – Sprachmodell</title>
+<style>
+  :root { color-scheme: light dark; --accent: #1b5e9b; }
+  body { font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0 auto; max-width: 38rem; padding: 1.25rem; }
+  h1 { font-size: 1.5rem; margin: .5rem 0 0; }
+  .lead { margin-top: .25rem; opacity: .8; }
+  ol { padding-left: 1.25rem; }
+  li { margin: .9rem 0; }
+  .button { display: block; text-align: center; padding: .9rem 1rem; border-radius: .6rem; background: var(--accent); color: #fff;
+            text-decoration: none; font-weight: 600; margin: .5rem 0; }
+  .button.secondary { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+  small, .meta { font-size: .85rem; opacity: .8; }
+  code { font-size: .8rem; word-break: break-all; }
+  details { margin-top: 2rem; }
+  summary { cursor: pointer; font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+  td { padding: .3rem .25rem; border-top: 1px solid #8884; vertical-align: top; }
+</style>
+</head>
+<body>
+<h1>Offscribe: Sprachmodell laden</h1>
+<p class="lead">Einmalig nötig. Danach transkribiert Offscribe komplett auf dem Handy, ohne Internet.</p>
+
+<ol>
+  <li>
+    <strong>Modell herunterladen</strong> (137 MB, am besten im WLAN)
+    <a class="button" href="https://github.com/maxx1337/offscribe-models/releases/download/fastconformer-de-int8-v1/fastconformer-de-int8-v1.zip">ZIP herunterladen</a>
+    <small>Warten, bis der Download fertig ist.</small>
+  </li>
+  <li>
+    <strong>Zurück zu Offscribe</strong>
+    <a class="button secondary" id="open-app" href="offscribe://modell-import">Offscribe öffnen</a>
+    <small>Klappt der Knopf nicht, Offscribe einfach selbst öffnen: Transkription testen → Modell importieren.</small>
+  </li>
+  <li>
+    <strong>Datei auswählen:</strong> Im Ordner <em>Downloads</em> auf
+    <code>fastconformer-de-int8-v1.zip</code> tippen. Offscribe prüft jede Datei und meldet „Bereit“.
+    Die ZIP kann danach gelöscht werden.
+  </li>
+</ol>
+
+<p class="meta">Diese Seite lädt keine Skripte von Dritten, setzt keine Cookies und zählt keine Besucher.
+Offscribe selbst hat keinen Internetzugriff. Aufnahmen und Texte bleiben auf dem Handy.</p>
+
+<details>
+  <summary>Herkunft, Prüfsummen und Ausweichweg</summary>
+  <p>Die ZIP enthält die Dateien unverändert aus
+    <a href="https://huggingface.co/csukuangfj/sherpa-onnx-nemo-transducer-stt_de_fastconformer_hybrid_large_pc-int8/tree/df32693bc4328136c455af24035a5ee1ec708df0">csukuangfj/sherpa-onnx-nemo-transducer-stt_de_fastconformer_hybrid_large_pc-int8</a>,
+    Revision <code>df32693bc4328136c455af24035a5ee1ec708df0</code>. Ein
+    <a href="https://github.com/maxx1337/offscribe-models/actions/workflows/release-model.yml">GitHub-Workflow</a>
+    baut sie und prüft dabei Größe und SHA-256. Offscribe prüft beim Import noch einmal mit fest eingebauten Prüfsummen.</p>
+  <p>SHA-256 der ZIP: <code>24c5b7253d7121f04984b9c727ef2b4bf8e37de6fc6cba9a6ccc60ab12bbff2d</code></p>
+  <p><strong>Ausweichweg:</strong> Die vier Dateien direkt von Hugging Face laden und in Offscribe alle vier zusammen auswählen.
+    <code>tokens.txt</code> öffnet der Browser als Text: lange drücken und „Link herunterladen“ wählen.</p>
+  <table>
+    <tr><td><a href="https://huggingface.co/csukuangfj/sherpa-onnx-nemo-transducer-stt_de_fastconformer_hybrid_large_pc-int8/resolve/df32693bc4328136c455af24035a5ee1ec708df0/encoder.int8.onnx?download=true">encoder.int8.onnx</a></td><td><code>10fbb959c36c461afb02ea87c109119eb001f30e91a130663bd6d5bbcba74ba9</code></td></tr>
+    <tr><td><a href="https://huggingface.co/csukuangfj/sherpa-onnx-nemo-transducer-stt_de_fastconformer_hybrid_large_pc-int8/resolve/df32693bc4328136c455af24035a5ee1ec708df0/decoder.int8.onnx?download=true">decoder.int8.onnx</a></td><td><code>4633a4b0a3f21f7ace4df02e772f5b5e63d45f84a71ee1e2660998fc4beb46ad</code></td></tr>
+    <tr><td><a href="https://huggingface.co/csukuangfj/sherpa-onnx-nemo-transducer-stt_de_fastconformer_hybrid_large_pc-int8/resolve/df32693bc4328136c455af24035a5ee1ec708df0/joiner.int8.onnx?download=true">joiner.int8.onnx</a></td><td><code>80f493f2885f6ccbd9cf9c20f4b6c616c2eb6dae48df6a5d4a0653354f7fe66b</code></td></tr>
+    <tr><td><a href="https://huggingface.co/csukuangfj/sherpa-onnx-nemo-transducer-stt_de_fastconformer_hybrid_large_pc-int8/resolve/df32693bc4328136c455af24035a5ee1ec708df0/tokens.txt?download=true">tokens.txt</a></td><td><code>abb1136142604d6d1766ad5060bd4f4b1048d7a096cd094b2d40eec3e666be9f</code></td></tr>
+  </table>
+  <p><strong>Lizenz:</strong> Modell
+    <a href="https://huggingface.co/nvidia/stt_de_fastconformer_hybrid_large_pc">NVIDIA stt_de_fastconformer_hybrid_large_pc</a>,
+    <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>.
+    Nach ONNX konvertiert und auf int8 quantisiert vom Projekt sherpa-onnx; Dateien unverändert.</p>
+</details>
+
+<script>
+  // Android Chrome opens custom schemes reliably through an intent: URL (falls back to this page if the app is missing).
+  if (/Android/i.test(navigator.userAgent)) {
+    document.getElementById("open-app").href =
+      "intent://modell-import#Intent;scheme=offscribe;package=de.offscribe.android;end";
+  }
+</script>
+</body>
+</html>

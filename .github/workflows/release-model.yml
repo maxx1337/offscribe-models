@@ -1,0 +1,42 @@
+name: Modell-Release
+
+# Builds the model ZIP from the pinned Hugging Face revision (sizes and SHA-256 checked) and
+# publishes it as a GitHub release. Started by hand: Actions -> Modell-Release -> Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Modell-ID (Datei unter models/)"
+        required: true
+        default: fastconformer-de-int8
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ZIP
+        run: scripts/build-zip.sh "models/${{ inputs.model }}.json" dist
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          manifest="models/${{ inputs.model }}.json"
+          tag="$(jq -r .id "$manifest")-v$(jq -r .version "$manifest")"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag existiert schon. Für neue Dateien die Version in $manifest erhöhen."
+            exit 1
+          fi
+          {
+            echo "$(jq -r .name "$manifest"), unverändert von Hugging Face:"
+            echo "\`$(jq -r .source.repo "$manifest")\` @ \`$(jq -r .source.revision "$manifest")\`"
+            echo
+            echo "SHA-256 der ZIP: \`$(cut -d' ' -f1 "dist/$tag.zip.sha256")\`"
+            echo
+            jq -r .attribution "$manifest"
+          } > notes.md
+          gh release create "$tag" "dist/$tag.zip" "dist/$tag.zip.sha256" --title "$tag" --notes-file notes.md

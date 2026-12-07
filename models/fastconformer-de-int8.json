@@ -1,0 +1,19 @@
+{
+  "id": "fastconformer-de-int8",
+  "version": 1,
+  "name": "NVIDIA FastConformer DE (int8)",
+  "language": "de",
+  "source": {
+    "repo": "csukuangfj/sherpa-onnx-nemo-transducer-stt_de_fastconformer_hybrid_large_pc-int8",
+    "revision": "df32693bc4328136c455af24035a5ee1ec708df0",
+    "upstream": "nvidia/stt_de_fastconformer_hybrid_large_pc"
+  },
+  "license": "CC-BY-4.0",
+  "attribution": "Model: NVIDIA stt_de_fastconformer_hybrid_large_pc (https://huggingface.co/nvidia/stt_de_fastconformer_hybrid_large_pc), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Converted to ONNX and quantized to int8 by the sherpa-onnx project; files unchanged.",
+  "files": [
+    { "name": "encoder.int8.onnx", "size": 131114014, "sha256": "10fbb959c36c461afb02ea87c109119eb001f30e91a130663bd6d5bbcba74ba9" },
+    { "name": "decoder.int8.onnx", "size": 3955863, "sha256": "4633a4b0a3f21f7ace4df02e772f5b5e63d45f84a71ee1e2660998fc4beb46ad" },
+    { "name": "joiner.int8.onnx", "size": 1408183, "sha256": "80f493f2885f6ccbd9cf9c20f4b6c616c2eb6dae48df6a5d4a0653354f7fe66b" },
+    { "name": "tokens.txt", "size": 10686, "sha256": "abb1136142604d6d1766ad5060bd4f4b1048d7a096cd094b2d40eec3e666be9f" }
+  ]
+}
