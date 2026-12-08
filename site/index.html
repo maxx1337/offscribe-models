@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Offscribe – Sprachmodell</title>
+<title>Offscribe – Sprachmodelle</title>
 <style>
   :root { color-scheme: light dark; --accent: #1b5e9b; }
   body { font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0 auto; max-width: 38rem; padding: 1.25rem; }
@@ -21,12 +21,25 @@
   summary { cursor: pointer; font-weight: 600; }
   table { border-collapse: collapse; width: 100%; font-size: .85rem; }
   td { padding: .3rem .25rem; border-top: 1px solid #8884; vertical-align: top; }
+  h2 { font-size: 1.25rem; margin: 2.5rem 0 0; }
+  section:target h2 { color: var(--accent); }
+  .models { display: flex; gap: .5rem; margin: 1rem 0; }
+  .models a { flex: 1; padding: .6rem .75rem; border: 2px solid var(--accent); border-radius: .6rem; color: inherit; text-decoration: none; }
 </style>
 </head>
 <body>
 <h1>Offscribe: Sprachmodell laden</h1>
-<p class="lead">Einmalig nötig. Danach transkribiert Offscribe komplett auf dem Handy, ohne Internet.</p>
+<p class="lead">Einmalig nötig. Danach transkribiert Offscribe komplett auf dem Handy, ohne Internet.
+Du kannst mehrere Modelle laden und in Offscribe unter <em>Einstellungen → Sprachmodell</em> wechseln.</p>
 
+<nav class="models">
+  <a href="#fastconformer-de-int8"><strong>FastConformer DE</strong><br><small>137 MB · schnell</small></a>
+  <a href="#cohere-transcribe-2-nano-int4"><strong>Cohere Transcribe 2 Nano</strong><br><small>480 MB · genauer bei Hall und Lärm</small></a>
+</nav>
+
+<section id="fastconformer-de-int8">
+<h2>FastConformer DE <small>(Standard)</small></h2>
+<p class="meta">NVIDIA FastConformer, nur Deutsch. Schnell und klein, gut bei klarer Sprache nah am Mikrofon.</p>
 <ol>
   <li>
     <strong>Modell herunterladen</strong> (137 MB, am besten im WLAN)
@@ -35,8 +48,8 @@
   </li>
   <li>
     <strong>Zurück zu Offscribe</strong>
-    <a class="button secondary" id="open-app" href="offscribe://modell-import">Offscribe öffnen</a>
-    <small>Klappt der Knopf nicht, Offscribe einfach selbst öffnen: Transkription testen → Modell importieren.</small>
+    <a class="button secondary open-app" href="offscribe://modell-import">Offscribe öffnen</a>
+    <small>Klappt der Knopf nicht, Offscribe einfach selbst öffnen: Einstellungen → Sprachmodell → Modell importieren.</small>
   </li>
   <li>
     <strong>Datei auswählen:</strong> Im Ordner <em>Downloads</em> auf
@@ -44,10 +57,6 @@
     Die ZIP kann danach gelöscht werden.
   </li>
 </ol>
-
-<p class="meta">Diese Seite lädt keine Skripte von Dritten, setzt keine Cookies und zählt keine Besucher.
-Offscribe selbst hat keinen Internetzugriff. Aufnahmen und Texte bleiben auf dem Handy.</p>
-
 <details>
   <summary>Herkunft, Prüfsummen und Ausweichweg</summary>
   <p>Die ZIP enthält die Dateien unverändert aus
@@ -69,12 +78,58 @@ Offscribe selbst hat keinen Internetzugriff. Aufnahmen und Texte bleiben auf dem
     <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>.
     Nach ONNX konvertiert und auf int8 quantisiert vom Projekt sherpa-onnx; Dateien unverändert.</p>
 </details>
+</section>
+
+<section id="cohere-transcribe-2-nano-int4">
+<h2>Cohere Transcribe 2 Nano <small>(empfohlen)</small></h2>
+<p class="meta">Neues Modell von Cohere (Dezember 2026). Im Test halb so viele Fehler bei Nachhall und Nebengeräuschen
+wie FastConformer, bei klarer Sprache mindestens gleich gut. Etwa 3× langsamer.</p>
+<ol>
+  <li>
+    <strong>Modell herunterladen</strong> (480 MB, am besten im WLAN)
+    <a class="button" href="https://github.com/maxx1337/offscribe-models/releases/download/cohere-transcribe-2-nano-int4-v1/cohere-transcribe-2-nano-int4-v1.zip">ZIP herunterladen</a>
+    <small>Warten, bis der Download fertig ist.</small>
+  </li>
+  <li>
+    <strong>Zurück zu Offscribe</strong>
+    <a class="button secondary open-app" href="offscribe://modell-import">Offscribe öffnen</a>
+    <small>Klappt der Knopf nicht: Einstellungen → Sprachmodell → Modell importieren.</small>
+  </li>
+  <li>
+    <strong>Datei auswählen:</strong> <code>cohere-transcribe-2-nano-int4-v1.zip</code>. Offscribe erkennt das Modell am
+    Namen, prüft jede Datei und stellt danach auf dieses Modell um.
+  </li>
+</ol>
+<details>
+  <summary>Herkunft, Prüfsummen und Ausweichweg</summary>
+  <p>Die ZIP enthält die Dateien unverändert aus
+    <a href="https://huggingface.co/Sporer/sherpa-onnx-cohere-transcribe-2.0-nano-int4/tree/3091c248d38d4a3f4b139c8d08e51c542cc09525">Sporer/sherpa-onnx-cohere-transcribe-2.0-nano-int4</a>,
+    Revision <code>3091c248d38d4a3f4b139c8d08e51c542cc09525</code>. Die 4-Bit-Gewichte stammen von whisperian
+    (neu veröffentlicht von melser), nicht von Cohere selbst; Sporer hat sie für sherpa-onnx angeordnet, ohne sie zu ändern.</p>
+  <p>SHA-256 der ZIP: <code>ZIP_SHA_COHERE</code></p>
+  <p><strong>Ausweichweg:</strong> Die fünf Dateien direkt von Hugging Face laden und in Offscribe zusammen auswählen.</p>
+  <table>
+    <tr><td><a href="https://huggingface.co/Sporer/sherpa-onnx-cohere-transcribe-2.0-nano-int4/resolve/3091c248d38d4a3f4b139c8d08e51c542cc09525/encoder.onnx?download=true">encoder.onnx</a></td><td><code>fe9533c8ca1751a387f953dee23630b93af3a4200753e8c9adc024fb8d13f8c2</code></td></tr>
+    <tr><td><a href="https://huggingface.co/Sporer/sherpa-onnx-cohere-transcribe-2.0-nano-int4/resolve/3091c248d38d4a3f4b139c8d08e51c542cc09525/encoder.onnx.data?download=true">encoder.onnx.data</a></td><td><code>11578f6b291907a062353bdd0fdfb96d68bf12283b007d9638e5fbd0ae24d984</code></td></tr>
+    <tr><td><a href="https://huggingface.co/Sporer/sherpa-onnx-cohere-transcribe-2.0-nano-int4/resolve/3091c248d38d4a3f4b139c8d08e51c542cc09525/decoder.onnx?download=true">decoder.onnx</a></td><td><code>f0db3d94f839be3df57a68ae9141d5581b9ce3925abc3af9a5ff1d7cdffaa8ba</code></td></tr>
+    <tr><td><a href="https://huggingface.co/Sporer/sherpa-onnx-cohere-transcribe-2.0-nano-int4/resolve/3091c248d38d4a3f4b139c8d08e51c542cc09525/decoder.onnx.data?download=true">decoder.onnx.data</a></td><td><code>d920308c540eda9bbd5b704ceb0abfc4bc89c8621c86903418baf24c3a786369</code></td></tr>
+    <tr><td><a href="https://huggingface.co/Sporer/sherpa-onnx-cohere-transcribe-2.0-nano-int4/resolve/3091c248d38d4a3f4b139c8d08e51c542cc09525/tokens.txt?download=true">tokens.txt</a></td><td><code>21ab6cd6f8e45f78021764f2e904e66434ff3a82508463a7f0a218eada320899</code></td></tr>
+  </table>
+  <p><strong>Lizenz:</strong> Modell
+    <a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano">Cohere Transcribe 2 Nano</a> von Cohere und Cohere Labs,
+    <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Dateien unverändert.</p>
+</details>
+</section>
+
+<p class="meta">Diese Seite lädt keine Skripte von Dritten, setzt keine Cookies und zählt keine Besucher.
+Offscribe selbst hat keinen Internetzugriff. Aufnahmen und Texte bleiben auf dem Handy.</p>
 
 <script>
   // Android Chrome opens custom schemes reliably through an intent: URL (falls back to this page if the app is missing).
   if (/Android/i.test(navigator.userAgent)) {
-    document.getElementById("open-app").href =
-      "intent://modell-import#Intent;scheme=offscribe;package=de.offscribe.android;end";
+    for (const a of document.querySelectorAll(".open-app")) {
+      a.href = "intent://modell-import#Intent;scheme=offscribe;package=de.offscribe.android;end";
+    }
   }
 </script>
 </body>
