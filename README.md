@@ -11,6 +11,7 @@ Hier liegt **kein Code von Offscribe** und **keine Nutzerdaten**, nur:
 | `scripts/build-zip.sh` | Lädt die Dateien, prüft Größe und SHA-256, baut eine reproduzierbare ZIP |
 | `.github/workflows/release-model.yml` | Baut die ZIP und veröffentlicht sie als Release (von Hand starten) |
 | `site/` | Download-Seite (GitHub Pages), ohne Tracking und ohne Skripte von Dritten |
+| `speakers/` | Kleine Sprechermodelle, die beim Bauen in die App kommen (fest per Commit und SHA-256), mit Herkunft |
 
 ## Neues Modell oder neue Version
 
@@ -38,3 +39,6 @@ Die Seite hat je Modell einen Anker (`#<id>`), die App öffnet direkt den Abschn
   (neu veröffentlicht von melser), für sherpa-onnx angeordnet von Sporer; die Dateien sind unverändert.
 
 Jede ZIP enthält `LICENSE-MODEL.txt` mit dem Namensnachweis.
+
+- pyannote `speaker-diarization-community-1`, Segmentierung (`speakers/pyannote-community-1-segmentation/`):
+  CC BY 4.0, von pyannote. Von uns nach ONNX exportiert, Gewichte unverändert; Einzelheiten im README dort.
